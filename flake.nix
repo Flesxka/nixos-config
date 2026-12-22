@@ -43,6 +43,7 @@
           ./system/gaming.nix
           ./system/network.nix
           ./system/nix-tools.nix
+          ./system/boot.nix
 
           zapret-discord-youtube.nixosModules.default
           {

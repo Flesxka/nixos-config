@@ -13,6 +13,8 @@
 
   services.xserver.videoDrivers = [ "nvidia" ];
 
+  services.libinput.touchpad.naturalScrolling = true;
+
   hardware.nvidia = {
     modesetting.enable = true;
     open = true; # открытые модули ядра для RTX 50xx (Blackwell)

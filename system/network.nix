@@ -12,14 +12,11 @@ in
   # Happ VPN (из ./happ-nixos/happ-module.nix)
   services.happ.enable = true;
 
-  systemd.services.nix-daemon.environment = {
-    http_proxy = "http://127.0.0.1:10809";
-    https_proxy = "http://127.0.0.1:10809";
-    all_proxy = "socks5h://127.0.0.1:10808";
-  };
-
+  # Кэширование DNS и ограничение одновременных соединений
   services.resolved.enable = true;
   nix.settings.http-connections = 4;
+
+  networking.networkmanager.enable = true;
 
   # Добавляем пакет в систему (чтобы команда была доступна в терминале)
   environment.systemPackages = [ tg-proxy ];
