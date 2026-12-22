@@ -41,18 +41,39 @@
     # Скрываем ранний вывод консоли (логи всегда доступны по нажатию Esc)
     consoleLogLevel = 0;
 
-    # Удобный и аккуратный systemd-boot
     loader = {
-      timeout = lib.mkForce 2; # 0 для мгновенного старта (меню откроется по удержанию Пробела)
+      timeout = lib.mkForce 3;
       efi.canTouchEfiVariables = true;
 
-      systemd-boot = {
+      systemd-boot.enable = false;
+
+      limine = {
         enable = true;
-        consoleMode = "max";
-        editor = false;
-        configurationLimit = 10;
+        maxGenerations = 10;
+        enableEditor = false;
+
+        style = {
+          wallpapers = [ ./wallpaper.png ];
+          wallpaperStyle = "stretched";
+
+          graphicalTerminal = {
+            margin = 64;
+            background = "002d2d2d";
+            foreground = "e5e9f0";
+            palette = "2d2d2d;bf616a;a3be8c;ebcb8b;5277c3;b48ead;7ebae4;e5e9f0";
+            brightPalette = "4c566a;bf616a;a3be8c;ebcb8b;5277c3;b48ead;7ebae4;eceff4";
+          };
+        };
+
+        extraEntries = ''
+          /Windows 11
+            protocol: efi
+            path: uuid(A06A-B282):/EFI/Microsoft/Boot/bootmgfw.efi
+        '';
       };
     };
+   
+
   };
 
   # Бесшовный переход на SDDM (включение самого SDDM остаётся в core.nix)
