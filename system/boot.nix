@@ -58,7 +58,8 @@
 
           graphicalTerminal = {
             margin = 64;
-            background = "002d2d2d";
+            marginGradient = 0;
+            background = "ff2d2d2d";
             foreground = "e5e9f0";
             palette = "2d2d2d;bf616a;a3be8c;ebcb8b;5277c3;b48ead;7ebae4;e5e9f0";
             brightPalette = "4c566a;bf616a;a3be8c;ebcb8b;5277c3;b48ead;7ebae4;eceff4";
@@ -72,7 +73,6 @@
         '';
       };
     };
-   
 
   };
 
