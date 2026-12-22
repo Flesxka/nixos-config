@@ -5,6 +5,7 @@
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
   boot.loader.systemd-boot.configurationLimit = 10;
+  boot.loader.timeout = 5;
 
   # Свежее ядро (важно для Intel Arrow Lake-P и RTX 5060)
   boot.kernelPackages = pkgs.linuxPackages_latest;
@@ -77,6 +78,7 @@
     unzip
     nftables
     wine
+    efibootmgr
   ];
 
   # НЕ МЕНЯТЬ!
