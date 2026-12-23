@@ -24,7 +24,6 @@ in
   # Добавляем пакет в систему (чтобы команда была доступна в терминале)
   environment.systemPackages = [ tg-proxy ];
 
-  # Фоновый сервис tg-ws-proxy
   systemd.services.tg-ws-proxy = {
     description = "Telegram WebSocket Proxy";
     after = [ "network-online.target" ];
@@ -32,11 +31,17 @@ in
     wantedBy = [ "multi-user.target" ];
 
     serviceConfig = {
-      # Запускаем основной бинарник из пакета (по умолчанию слушает 127.0.0.1:1443)
-      ExecStart = "${pkgs.lib.getExe tg-proxy}";
+      LoadCredential = "secret:/etc/tg-ws-proxy/secret";
+
+      ExecStart = "${pkgs.writeShellScript "tg-ws-proxy-start" ''
+        secret="$(cat "''${CREDENTIALS_DIRECTORY}/secret")"
+        exec ${pkgs.lib.getExe tg-proxy} --secret "$secret"
+      ''}";
+
       Restart = "on-failure";
       RestartSec = 5;
       DynamicUser = true;
     };
   };
+
 }
