@@ -9,8 +9,11 @@ let
   tg-proxy = inputs.tg-ws-proxy.packages.${pkgs.stdenv.hostPlatform.system}.default;
 in
 {
-  # Happ VPN (из ./happ-nixos/happ-module.nix)
-  services.happ.enable = true;
+
+  programs.throne = {
+    enable = true;
+    tunMode.enable = true;
+  };
 
   # Кэширование DNS и ограничение одновременных соединений
   services.resolved.enable = true;
