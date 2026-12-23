@@ -52,6 +52,11 @@
         maxGenerations = 10;
         enableEditor = false;
 
+        extraConfig = ''
+          default_entry: Windows 11
+          timeout: 3
+        '';
+
         style = {
           wallpapers = [ ./wallpaper.png ];
           wallpaperStyle = "stretched";
@@ -69,7 +74,7 @@
         extraEntries = ''
           /Windows 11
             protocol: efi
-            path: uuid(A06A-B282):/EFI/Microsoft/Boot/bootmgfw.efi
+            path: uuid(0f36e06c-e88f-4c07-9564-c1ee14d8c320):/EFI/Microsoft/Boot/bootmgfw.efi
         '';
       };
     };
