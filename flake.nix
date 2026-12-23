@@ -37,7 +37,6 @@
         specialArgs = { inherit inputs; };
         modules = [
           ./hardware-configuration.nix
-          ./happ-nixos/happ-module.nix
           ./system/core.nix
           ./system/hardware.nix
           ./system/gaming.nix
@@ -49,7 +48,7 @@
           {
             services.zapret-discord-youtube = {
               enable = true;
-              configName = "general (ALT9)";
+              configName = "general (ALT11)";
             };
           }
 
