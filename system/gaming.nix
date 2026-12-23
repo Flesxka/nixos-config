@@ -1,4 +1,9 @@
-{ config, pkgs, ... }:
+{
+  config,
+  pkgs,
+  inputs,
+  ...
+}:
 
 {
   # Steam с поддержкой Remote Play и локального шаринга
@@ -9,6 +14,10 @@
     localNetworkGameTransfers.openFirewall = true;
     gamescopeSession.enable = true;
   };
+
+  services.flatpak.packages = [
+    "org.vinegarhq.Sober"
+  ];
 
   # Оптимизация производительности в играх
   programs.gamemode.enable = true;

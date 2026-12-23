@@ -13,6 +13,7 @@ in
   programs.throne = {
     enable = true;
     tunMode.enable = true;
+    tunMode.setuid = true;
   };
 
   # Кэширование DNS и ограничение одновременных соединений

@@ -8,7 +8,9 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
+    nix-flatpak = {
+      url = "github:gmodena/nix-flatpak";
+    };
     lazyvim = {
       url = "github:pfassina/lazyvim-nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -36,6 +38,8 @@
         system = "x86_64-linux";
         specialArgs = { inherit inputs; };
         modules = [
+          inputs.nix-flatpak.nixosModules.nix-flatpak
+
           ./hardware-configuration.nix
           ./system/core.nix
           ./system/hardware.nix

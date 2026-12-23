@@ -60,6 +60,8 @@
   programs.firefox.enable = true;
   nixpkgs.config.allowUnfree = true;
 
+  services.flatpak.enable = true;
+
   # Системные пакеты
   environment.systemPackages = with pkgs; [
     wget
